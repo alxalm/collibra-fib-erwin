@@ -15,6 +15,7 @@ python Erwin_to_Collibra_V9_OracleExport.py
 
 The script does all its work at import/module level (no `main()`), and relies on the **current working directory**:
 - `./input.json` must exist (not in the repo). It supplies Collibra URL/credentials, erwin file names, and the UUIDs for asset types, attribute types, relation types and domains (keys under `Collibra`, `Erwin files`, `Asset Types`, `Attribute types`, `Relations types`, `Domains`). A missing file is only printed, then the script crashes on `data['Collibra']`.
+- `build_input_json.py` generates `input.json` by looking up those UUIDs by name through read-only Collibra GETs (credentials from `.env`). It refuses to overwrite an existing file without `--force`. The name tables at the top of the file are best-effort defaults to adjust per instance; unresolved names are written as `""` and listed, and the exit code is 1. `--find <asset|attribute|relation|domain> <text>` searches names to fill those tables.
 - Every `./*.xml` in the cwd is processed as an erwin export. Running it creates real assets in Collibra; there is no dry-run or idempotency (re-runs create duplicates).
 
 ## Architecture

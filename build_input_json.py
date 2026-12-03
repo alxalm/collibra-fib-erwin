@@ -51,7 +51,7 @@ ID_ATTRIBUTE = None  # e.g. "erwin ID": name of an attribute type for the erwin 
 RELATION_TYPES = {
     "data_entity_contains_data_attribute_rel_id": ("Data Entity", "contains", "Data Attribute"),
     "column_to_table_rel_id": ("Column", "is part of", "Table"),
-    "data_attribute_to_column_relation": ("Data Attribute", "is implemented by", "Column"),
+    "data_attribute_to_column_relation": ("Data Attribute", "represents", "Column"),
     "data_attr_targets_data_attr": ("Data Attribute", "targets", "Data Attribute"),
     "data_asset_groups_data_asset_rel": ("Data Asset", "groups", "Data Asset"),
     "asset_governed_by_gov_asset_rel_type_id": ("Asset", "is governed by", "Governance Asset"),
